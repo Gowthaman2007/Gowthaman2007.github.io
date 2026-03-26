@@ -1,0 +1,2381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Bridge - Smart Matchmaking Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * { font-family: 'Inter', sans-serif; }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gradient-bg-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .gradient-bg-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .skill-bar {
+            transition: width 1s ease-out;
+        }
+        
+        .match-card {
+            transition: all 0.3s ease;
+        }
+        
+        .match-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .chat-message {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.33); }
+            80%, 100% { opacity: 0; }
+        }
+        
+        .tab-active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Landing Page -->
+    <div id="landingPage" class="min-h-screen flex flex-col">
+        <!-- Navigation -->
+        <nav class="glass-panel fixed w-full z-50 px-6 py-4">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-xl">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <span class="text-2xl font-bold bg-clip-text text-transparent gradient-bg">CareerBridge AI</span>
+                </div>
+                <div class="flex gap-4">
+                    <button onclick="showLogin('student')" class="px-6 py-2 rounded-full border-2 border-purple-600 text-purple-600 font-semibold hover:bg-purple-50 transition">
+                        Student Login
+                    </button>
+                    <button onclick="showLogin('company')" class="px-6 py-2 rounded-full gradient-bg text-white font-semibold hover:shadow-lg transition">
+                        Company Login
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="flex-1 flex items-center justify-center pt-20 pb-10 px-6">
+            <div class="max-w-7xl w-full grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="inline-block px-4 py-2 rounded-full bg-purple-100 text-purple-700 font-semibold text-sm">
+                        🚀 AI-Powered Career Matchmaking
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-bold leading-tight">
+                        Bridge the Gap Between <span class="text-transparent bg-clip-text gradient-bg">Talent</span> & <span class="text-transparent bg-clip-text gradient-bg-2">Industry</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 leading-relaxed">
+                        Smart AI-driven platform that connects students with their dream companies through intelligent skill matching, gap analysis, and personalized learning paths.
+                    </p>
+                    <div class="flex gap-4">
+                        <button onclick="showLogin('student')" class="px-8 py-4 rounded-full gradient-bg text-white font-bold text-lg hover:shadow-2xl transform hover:scale-105 transition">
+                            Get Started as Student
+                        </button>
+                        <button onclick="showLogin('company')" class="px-8 py-4 rounded-full bg-white border-2 border-gray-300 text-gray-700 font-bold text-lg hover:border-purple-600 hover:text-purple-600 transition">
+                            Post Jobs
+                        </button>
+                    </div>
+                    <div class="flex gap-8 pt-4 text-sm text-gray-600">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span>Smart Matching</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span>Skill Analysis</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span>Live Market Data</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute inset-0 gradient-bg opacity-20 rounded-3xl blur-3xl"></div>
+                    <div class="relative glass-panel rounded-3xl p-8 animate-float">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm">
+                                <div class="w-12 h-12 rounded-full gradient-bg-3 flex items-center justify-center text-white">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="h-3 bg-gray-200 rounded-full w-3/4 mb-2"></div>
+                                    <div class="h-2 bg-gray-100 rounded-full w-1/2"></div>
+                                </div>
+                                <div class="text-green-500 font-bold">94% Match</div>
+                            </div>
+                            <div class="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm">
+                                <div class="w-12 h-12 rounded-full gradient-bg-2 flex items-center justify-center text-white">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="h-3 bg-gray-200 rounded-full w-3/4 mb-2"></div>
+                                    <div class="h-2 bg-gray-100 rounded-full w-1/2"></div>
+                                </div>
+                                <div class="text-purple-600 font-bold">Hiring</div>
+                            </div>
+                            <div class="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm border-2 border-purple-200">
+                                <div class="w-12 h-12 rounded-full gradient-bg flex items-center justify-center text-white">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-sm font-semibold text-purple-700">AI Analysis Complete</div>
+                                    <div class="text-xs text-gray-500">3 candidates matched your requirements</div>
+                                </div>
+                                <i class="fas fa-arrow-right text-purple-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-panel p-8 rounded-2xl hover:shadow-xl transition">
+                    <div class="w-14 h-14 gradient-bg rounded-xl flex items-center justify-center text-white text-2xl mb-4">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Smart Matchmaking</h3>
+                    <p class="text-gray-600">AI algorithms match candidates with 100% requirement fit automatically sent to companies.</p>
+                </div>
+                <div class="glass-panel p-8 rounded-2xl hover:shadow-xl transition">
+                    <div class="w-14 h-14 gradient-bg-2 rounded-xl flex items-center justify-center text-white text-2xl mb-4">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Skill Gap Analyzer</h3>
+                    <p class="text-gray-600">Identifies missing skills and creates personalized learning paths with resources.</p>
+                </div>
+                <div class="glass-panel p-8 rounded-2xl hover:shadow-xl transition">
+                    <div class="w-14 h-14 gradient-bg-3 rounded-xl flex items-center justify-center text-white text-2xl mb-4">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Live Market Tracker</h3>
+                    <p class="text-gray-600">Real-time trending roles and in-demand skills from job portals and hiring data.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="glass-panel max-w-md w-full rounded-2xl p-8 relative">
+            <button onclick="closeLogin()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div id="loginIcon" class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h2 id="loginTitle" class="text-2xl font-bold">Student Login</h2>
+                <p class="text-gray-600 text-sm mt-2">Enter your credentials to access the platform</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email ID</label>
+                    <input type="email" id="loginEmail" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition" placeholder="Enter your email" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input type="password" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl gradient-bg text-white font-bold hover:shadow-lg transition">
+                    Sign In
+                </button>
+            </form>
+            <div class="mt-4 text-center text-sm text-gray-600">
+                Don't have an account? <a href="#" onclick="showRegister()" class="text-purple-600 font-semibold hover:underline">Register Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="hidden min-h-screen bg-gray-50">
+        <!-- Student Sidebar -->
+        <div class="fixed left-0 top-0 h-full w-64 bg-white shadow-xl z-40">
+            <div class="p-6 border-b">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center text-white">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">CareerBridge</span>
+                </div>
+            </div>
+            <nav class="p-4 space-y-2">
+                <button onclick="showStudentSection('overview')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-purple-50 text-left transition nav-student active" data-section="overview">
+                    <i class="fas fa-home text-purple-600"></i>
+                    <span class="font-medium">Overview</span>
+                </button>
+                <button onclick="showStudentSection('profile')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-purple-50 text-left transition nav-student" data-section="profile">
+                    <i class="fas fa-user text-blue-600"></i>
+                    <span class="font-medium">My Profile</span>
+                </button>
+                <button onclick="showStudentSection('skills')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-purple-50 text-left transition nav-student" data-section="skills">
+                    <i class="fas fa-chart-bar text-green-600"></i>
+                    <span class="font-medium">Skill Analysis</span>
+                </button>
+                <button onclick="showStudentSection('market')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-purple-50 text-left transition nav-student" data-section="market">
+                    <i class="fas fa-fire text-orange-600"></i>
+                    <span class="font-medium">Market Demand</span>
+                </button>
+                <button onclick="showStudentSection('matches')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-purple-50 text-left transition nav-student" data-section="matches">
+                    <i class="fas fa-handshake text-pink-600"></i>
+                    <span class="font-medium">My Matches</span>
+                </button>
+                <button onclick="showStudentSection('tests')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-purple-50 text-left transition nav-student" data-section="tests">
+                    <i class="fas fa-tasks text-indigo-600"></i>
+                    <span class="font-medium">Assessments</span>
+                </button>
+            </nav>
+            <div class="absolute bottom-0 w-full p-4 border-t">
+                <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-red-50 text-red-600 transition">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="font-medium">Logout</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Student Main Content -->
+        <div class="ml-64 p-8">
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800">Welcome back, <span id="studentName">Alex</span>! 👋</h1>
+                    <p class="text-gray-600 mt-1">Here's your career dashboard and AI insights</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <i class="fas fa-bell text-gray-600 text-xl cursor-pointer hover:text-purple-600"></i>
+                        <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-white text-xs flex items-center justify-center">3</span>
+                    </div>
+                    <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center text-white font-bold">
+                        A
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overview Section -->
+            <div id="studentOverview" class="student-section space-y-6">
+                <!-- Stats Cards -->
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="glass-panel p-6 rounded-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600">
+                                <i class="fas fa-percentage text-xl"></i>
+                            </div>
+                            <span class="text-green-500 text-sm font-bold">+12%</span>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-800">87%</div>
+                        <div class="text-gray-600 text-sm">Profile Completion</div>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600">
+                                <i class="fas fa-briefcase text-xl"></i>
+                            </div>
+                            <span class="text-green-500 text-sm font-bold">+5</span>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-800">12</div>
+                        <div class="text-gray-600 text-sm">Job Matches</div>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600">
+                                <i class="fas fa-code text-xl"></i>
+                            </div>
+                            <span class="text-purple-600 text-sm font-bold">Top 20%</span>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-800">8.5</div>
+                        <div class="text-gray-600 text-sm">Skill Score</div>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center text-orange-600">
+                                <i class="fas fa-eye text-xl"></i>
+                            </div>
+                            <span class="text-green-500 text-sm font-bold">+3</span>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-800">45</div>
+                        <div class="text-gray-600 text-sm">Profile Views</div>
+                    </div>
+                </div>
+
+                <!-- AI Career Match & Skill Gap -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="glass-panel p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                            <i class="fas fa-robot text-purple-600"></i>
+                            AI Career Fit Score
+                        </h3>
+                        <div class="flex items-center justify-center py-6">
+                            <div class="relative w-48 h-48">
+                                <svg class="w-full h-full" viewBox="0 0 100 100">
+                                    <circle class="text-gray-200 stroke-current" stroke-width="8" cx="50" cy="50" r="40" fill="transparent"></circle>
+                                    <circle id="careerScoreCircle" class="text-purple-600 progress-ring__circle stroke-current" stroke-width="8" stroke-linecap="round" cx="50" cy="50" r="40" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="62.8"></circle>
+                                </svg>
+                                <div class="absolute top-0 left-0 w-full h-full flex items-center justify-center flex-col">
+                                    <span class="text-4xl font-bold text-gray-800">75%</span>
+                                    <span class="text-sm text-gray-600">Match Rate</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Technical Skills</span>
+                                <span class="font-bold text-green-600">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Soft Skills</span>
+                                <span class="font-bold text-yellow-600">70%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-yellow-500 h-2 rounded-full" style="width: 70%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Experience</span>
+                                <span class="font-bold text-purple-600">65%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-purple-500 h-2 rounded-full" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                            <i class="fas fa-graduation-cap text-blue-600"></i>
+                            Skill Gap Analysis
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-red-50 rounded-xl border border-red-100">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <i class="fas fa-exclamation-triangle text-red-500"></i>
+                                    <span class="font-bold text-red-700">Critical Gap: Cloud Computing</span>
+                                </div>
+                                <p class="text-sm text-red-600 mb-3">Required by 80% of matched jobs but missing from your profile</p>
+                                <button onclick="showLearningPath('cloud')" class="text-sm bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">
+                                    View Learning Path
+                                </button>
+                            </div>
+                            <div class="p-4 bg-yellow-50 rounded-xl border border-yellow-100">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <i class="fas fa-exclamation-circle text-yellow-500"></i>
+                                    <span class="font-bold text-yellow-700">Improvement Needed: System Design</span>
+                                </div>
+                                <p class="text-sm text-yellow-600 mb-3">Intermediate level expected, currently basic</p>
+                                <button onclick="showLearningPath('system')" class="text-sm bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition">
+                                    Start Learning
+                                </button>
+                            </div>
+                            <div class="p-4 bg-green-50 rounded-xl border border-green-100">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                    <span class="font-bold text-green-700">Strong: Python & Data Structures</span>
+                                </div>
+                                <p class="text-sm text-green-600">Above average proficiency detected</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Matches -->
+                <div class="glass-panel p-6 rounded-2xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold">Recent Job Matches</h3>
+                        <button onclick="showStudentSection('matches')" class="text-purple-600 font-semibold hover:underline">View All</button>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition cursor-pointer">
+                            <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-2xl">
+                                <i class="fas fa-google"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg">Software Engineer - Freshers</h4>
+                                <p class="text-gray-600 text-sm">Google • Bangalore • ₹12-15 LPA</p>
+                                <div class="flex gap-2 mt-2">
+                                    <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">Python</span>
+                                    <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">DSA</span>
+                                    <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">Problem Solving</span>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-green-600">94%</div>
+                                <div class="text-xs text-gray-500">Match</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition cursor-pointer">
+                            <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 text-2xl">
+                                <i class="fas fa-microsoft"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg">Associate SDE</h4>
+                                <p class="text-gray-600 text-sm">Microsoft • Hyderabad • ₹10-13 LPA</p>
+                                <div class="flex gap-2 mt-2">
+                                    <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">C++</span>
+                                    <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">OOPs</span>
+                                    <span class="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs">SQL</span>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-green-600">88%</div>
+                                <div class="text-xs text-gray-500">Match</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="studentProfile" class="student-section hidden space-y-6">
+                <div class="glass-panel p-8 rounded-2xl max-w-4xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold">Complete Your Profile</h2>
+                        <div class="flex items-center gap-2">
+                            <div class="w-32 bg-gray-200 rounded-full h-2">
+                                <div class="bg-purple-600 h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                            <span class="text-sm font-bold text-purple-600">75%</span>
+                        </div>
+                    </div>
+                    
+                    <form id="studentProfileForm" onsubmit="saveStudentProfile(event)" class="space-y-6">
+                        <!-- Personal Info -->
+                        <div class="border-b pb-6">
+                            <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                                <span class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 text-sm">1</span>
+                                Personal Information
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                                    <input type="text" name="fullName" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none" placeholder="Enter your full name" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number *</label>
+                                    <input type="tel" name="phone" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none" placeholder="+91 98765 43210" required>
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Email ID *</label>
+                                    <input type="email" name="email" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none" placeholder="your.email@example.com" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Education -->
+                        <div class="border-b pb-6">
+                            <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                                <span class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-sm">2</span>
+                                Education Details
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Degree *</label>
+                                    <select name="degree" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none" required>
+                                        <option value="">Select Degree</option>
+                                        <option value="btech">B.Tech</option>
+                                        <option value="be">B.E.</option>
+                                        <option value="bsc">B.Sc</option>
+                                        <option value="mtech">M.Tech</option>
+                                        <option value="mca">MCA</option>
+                                        <option value="bca">BCA</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Branch/Specialization *</label>
+                                    <input type="text" name="branch" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none" placeholder="e.g., Computer Science" required>
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">College/University Name *</label>
+                                    <input type="text" name="college" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none" placeholder="Enter college name" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">CGPA/Percentage *</label>
+                                    <input type="text" name="cgpa" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none" placeholder="e.g., 8.5 or 85%" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Year of Passing *</label>
+                                    <input type="number" name="passingYear" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none" placeholder="2024" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Active Backlogs</label>
+                                    <select name="backlogs" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none">
+                                        <option value="0">0 (None)</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3+">3 or more</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skills & Resume -->
+                        <div class="border-b pb-6">
+                            <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                                <span class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center text-green-600 text-sm">3</span>
+                                Skills & Projects
+                            </h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Technical Skills (comma separated) *</label>
+                                    <input type="text" name="skills" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none" placeholder="Python, Java, React, Node.js, SQL..." required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Projects *</label>
+                                    <textarea name="projects" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none" placeholder="Describe your key projects..." required></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Certifications</label>
+                                    <input type="text" name="certifications" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none" placeholder="AWS Certified, Google Cloud, etc.">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Coding Profile Links (Optional)</label>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <input type="url" name="leetcode" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none" placeholder="LeetCode Profile">
+                                        <input type="url" name="github" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none" placeholder="GitHub Profile">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Documents -->
+                        <div>
+                            <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                                <span class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600 text-sm">4</span>
+                                Documents
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Resume/CV *</label>
+                                    <div class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:border-purple-500 transition cursor-pointer">
+                                        <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
+                                        <p class="text-sm text-gray-600">Click to upload or drag and drop</p>
+                                        <p class="text-xs text-gray-400 mt-1">PDF, DOCX up to 5MB</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Mark Sheets</label>
+                                    <div class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:border-purple-500 transition cursor-pointer">
+                                        <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
+                                        <p class="text-sm text-gray-600">Upload consolidated mark sheet</p>
+                                        <p class="text-xs text-gray-400 mt-1">PDF up to 5MB</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 pt-4">
+                            <button type="submit" class="flex-1 py-4 rounded-xl gradient-bg text-white font-bold text-lg hover:shadow-lg transition">
+                                Save Profile & Analyze
+                            </button>
+                            <button type="button" onclick="runAptitudeTest()" class="px-8 py-4 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition">
+                                Take Aptitude Test
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Skill Analysis Section -->
+            <div id="studentSkills" class="student-section hidden space-y-6">
+                <div class="glass-panel p-6 rounded-2xl">
+                    <h2 class="text-2xl font-bold mb-6">AI-Powered Skill Analysis</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h3 class="font-bold mb-4">Your Skill Radar</h3>
+                            <canvas id="skillRadarChart" width="400" height="400"></canvas>
+                        </div>
+                        <div class="space-y-4">
+                            <h3 class="font-bold mb-4">Industry Requirements vs Your Skills</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium">Python Programming</span>
+                                        <span class="text-sm text-green-600">90% (Exceeds)</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                        <div class="bg-green-500 h-2.5 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                    <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                        <span>Required: 75%</span>
+                                        <span>Your Level: Expert</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium">Data Structures</span>
+                                        <span class="text-sm text-green-600">85% (Meets)</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                        <div class="bg-green-500 h-2.5 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium">Cloud Computing (AWS/Azure)</span>
+                                        <span class="text-sm text-red-600">20% (Critical Gap)</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                        <div class="bg-red-500 h-2.5 rounded-full" style="width: 20%"></div>
+                                    </div>
+                                    <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                        <span>Required: 70%</span>
+                                        <span class="text-red-500">Gap: -50%</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium">System Design</span>
+                                        <span class="text-sm text-yellow-600">45% (Developing)</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                        <div class="bg-yellow-500 h-2.5 rounded-full" style="width: 45%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium">Communication</span>
+                                        <span class="text-sm text-green-600">80% (Strong)</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                        <div class="bg-green-500 h-2.5 rounded-full" style="width: 80%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Learning Path -->
+                    <div class="bg-gradient-to-r from-purple-50 to-blue-50 rounded-xl p-6 border border-purple-100">
+                        <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                            <i class="fas fa-route text-purple-600"></i>
+                            Personalized Learning Path
+                        </h3>
+                        <div class="relative">
+                            <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-purple-300"></div>
+                            <div class="space-y-6 ml-12">
+                                <div class="relative">
+                                    <div class="absolute -left-10 w-6 h-6 bg-purple-600 rounded-full border-4 border-white shadow"></div>
+                                    <div class="bg-white p-4 rounded-xl shadow-sm">
+                                        <h4 class="font-bold text-purple-800">Week 1-2: Cloud Fundamentals</h4>
+                                        <p class="text-sm text-gray-600 mt-1">AWS EC2, S3, IAM basics</p>
+                                        <div class="flex gap-2 mt-2">
+                                            <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">AWS Free Tier</span>
+                                            <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">Coursera</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute -left-10 w-6 h-6 bg-purple-400 rounded-full border-4 border-white shadow"></div>
+                                    <div class="bg-white p-4 rounded-xl shadow-sm opacity-75">
+                                        <h4 class="font-bold text-gray-700">Week 3-4: System Design Basics</h4>
+                                        <p class="text-sm text-gray-600 mt-1">Scalability, Load Balancing, Caching</p>
+                                    </div>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute -left-10 w-6 h-6 bg-gray-300 rounded-full border-4 border-white shadow"></div>
+                                    <div class="bg-white p-4 rounded-xl shadow-sm opacity-50">
+                                        <h4 class="font-bold text-gray-600">Week 5-6: Advanced Topics</h4>
+                                        <p class="text-sm text-gray-600 mt-1">Microservices, Docker, Kubernetes</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Market Demand Section -->
+            <div id="studentMarket" class="student-section hidden space-y-6">
+                <div class="glass-panel p-6 rounded-2xl">
+                    <h2 class="text-2xl font-bold mb-2">Live Market Demand Tracker</h2>
+                    <p class="text-gray-600 mb-6">Real-time insights from job portals and hiring data</p>
+                    
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-gradient-to-br from-purple-500 to-indigo-600 text-white p-6 rounded-2xl">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fas fa-fire text-3xl opacity-80"></i>
+                                <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">Trending #1</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-1">AI/ML Engineer</h3>
+                            <p class="text-purple-100 text-sm mb-3">+145% growth in demand</p>
+                            <div class="flex items-center gap-2 text-sm">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>₹15-25 LPA avg</span>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-500 to-cyan-600 text-white p-6 rounded-2xl">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fas fa-cloud text-3xl opacity-80"></i>
+                                <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">Trending #2</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-1">Cloud Architect</h3>
+                            <p class="text-blue-100 text-sm mb-3">+98% growth in demand</p>
+                            <div class="flex items-center gap-2 text-sm">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>₹18-30 LPA avg</span>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-br from-green-500 to-teal-600 text-white p-6 rounded-2xl">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fas fa-shield-alt text-3xl opacity-80"></i>
+                                <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">Trending #3</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-1">Cybersecurity</h3>
+                            <p class="text-green-100 text-sm mb-3">+87% growth in demand</p>
+                            <div class="flex items-center gap-2 text-sm">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>₹12-20 LPA avg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm">
+                            <h3 class="font-bold mb-4">Top Skills in Demand</h3>
+                            <canvas id="marketChart" width="400" height="300"></canvas>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm">
+                            <h3 class="font-bold mb-4">Salary Trends by Role</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600">
+                                            <i class="fas fa-brain"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold">AI Engineer</div>
+                                            <div class="text-xs text-gray-500">Freshers</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-bold text-green-600">₹18 LPA</div>
+                                        <div class="text-xs text-green-500">↑ 12%</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">
+                                            <i class="fas fa-code"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold">Full Stack Dev</div>
+                                            <div class="text-xs text-gray-500">Freshers</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-bold text-green-600">₹12 LPA</div>
+                                        <div class="text-xs text-green-500">↑ 8%</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600">
+                                            <i class="fas fa-database"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold">Data Engineer</div>
+                                            <div class="text-xs text-gray-500">Freshers</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-bold text-green-600">₹14 LPA</div>
+                                        <div class="text-xs text-green-500">↑ 15%</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
+                                            <i class="fas fa-mobile-alt"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold">Mobile Dev</div>
+                                            <div class="text-xs text-gray-500">Freshers</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-bold text-gray-600">₹10 LPA</div>
+                                        <div class="text-xs text-gray-500">→ Stable</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matches Section -->
+            <div id="studentMatches" class="student-section hidden space-y-6">
+                <div class="glass-panel p-6 rounded-2xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold">Your Job Matches</h2>
+                            <p class="text-gray-600">AI-curated opportunities based on your profile</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <select class="px-4 py-2 rounded-lg border border-gray-300 focus:border-purple-500 outline-none">
+                                <option>All Matches</option>
+                                <option>90% & above</option>
+                                <option>80-90%</option>
+                                <option>70-80%</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- 100% Match - Auto Sent -->
+                        <div class="match-card bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-2xl p-6 relative overflow-hidden">
+                            <div class="absolute top-0 right-0 bg-green-500 text-white px-4 py-1 rounded-bl-xl text-sm font-bold">
+                                AUTO-APPLIED ✓
+                            </div>
+                            <div class="flex items-start gap-6">
+                                <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center text-4xl shadow-sm">
+                                    <i class="fab fa-google text-blue-500"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="text-xl font-bold text-gray-800">Software Engineer - University Graduate</h3>
+                                            <p class="text-gray-600">Google • Bangalore, India • Full-time</p>
+                                        </div>
+                                        <div class="text-center bg-white p-3 rounded-xl shadow-sm">
+                                            <div class="text-4xl font-bold text-green-600">100%</div>
+                                            <div class="text-xs text-gray-500">Career Fit</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-2 mt-3 mb-3">
+                                        <span class="px-3 py-1 bg-white rounded-full text-sm font-medium text-gray-700 border">Python</span>
+                                        <span class="px-3 py-1 bg-white rounded-full text-sm font-medium text-gray-700 border">DSA</span>
+                                        <span class="px-3 py-1 bg-white rounded-full text-sm font-medium text-gray-700 border">Problem Solving</span>
+                                        <span class="px-3 py-1 bg-white rounded-full text-sm font-medium text-gray-700 border">B.Tech</span>
+                                        <span class="px-3 py-1 bg-green-100 rounded-full text-sm font-medium text-green-700">CGPA 8.5+</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="text-sm text-gray-600">
+                                            <i class="fas fa-money-bill-wave text-green-600 mr-1"></i>
+                                            ₹18-22 LPA • 
+                                            <i class="fas fa-calendar-alt text-blue-600 mr-1"></i>
+                                            Immediate Joining
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <button class="px-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition">
+                                                View Status
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3 p-3 bg-green-100 rounded-lg text-sm text-green-800">
+                                        <i class="fas fa-robot mr-2"></i>
+                                        Your profile was automatically submitted to the recruiter on March 24, 2026 due to 100% match with requirements.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 94% Match -->
+                        <div class="match-card bg-white border border-gray-200 rounded-2xl p-6 hover:border-purple-300 transition">
+                            <div class="flex items-start gap-6">
+                                <div class="w-20 h-20 bg-blue-50 rounded-2xl flex items-center justify-center text-4xl">
+                                    <i class="fab fa-microsoft text-blue-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="text-xl font-bold text-gray-800">Associate Software Engineer</h3>
+                                            <p class="text-gray-600">Microsoft • Hyderabad, India • Full-time</p>
+                                        </div>
+                                        <div class="text-center bg-purple-50 p-3 rounded-xl">
+                                            <div class="text-4xl font-bold text-purple-600">94%</div>
+                                            <div class="text-xs text-gray-500">Career Fit</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-2 mt-3 mb-3">
+                                        <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">C++</span>
+                                        <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">OOPs</span>
+                                        <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">SQL</span>
+                                        <span class="px-3 py-1 bg-yellow-100 rounded-full text-sm text-yellow-700">System Design (Basic)</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="text-sm text-gray-600">
+                                            <i class="fas fa-money-bill-wave text-green-600 mr-1"></i>
+                                            ₹15-18 LPA
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <button onclick="applyForJob('microsoft')" class="px-6 py-2 gradient-bg text-white rounded-lg font-medium hover:shadow-lg transition">
+                                                Apply Now
+                                            </button>
+                                            <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                                                Save
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 88% Match -->
+                        <div class="match-card bg-white border border-gray-200 rounded-2xl p-6 hover:border-purple-300 transition">
+                            <div class="flex items-start gap-6">
+                                <div class="w-20 h-20 bg-orange-50 rounded-2xl flex items-center justify-center text-4xl">
+                                    <i class="fab fa-amazon text-orange-500"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="text-xl font-bold text-gray-800">SDE - New Grad</h3>
+                                            <p class="text-gray-600">Amazon • Bangalore, India • Full-time</p>
+                                        </div>
+                                        <div class="text-center bg-purple-50 p-3 rounded-xl">
+                                            <div class="text-4xl font-bold text-purple-600">88%</div>
+                                            <div class="text-xs text-gray-500">Career Fit</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-2 mt-3 mb-3">
+                                        <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">Java</span>
+                                        <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">Spring Boot</span>
+                                        <span class="px-3 py-1 bg-red-100 rounded-full text-sm text-red-700">AWS (Missing)</span>
+                                    </div>
+                                    <div class="p-3 bg-yellow-50 rounded-lg text-sm text-yellow-800 mb-3">
+                                        <i class="fas fa-lightbulb mr-2"></i>
+                                        Complete AWS Cloud Practitioner certification to increase match to 95%
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="text-sm text-gray-600">
+                                            <i class="fas fa-money-bill-wave text-green-600 mr-1"></i>
+                                            ₹16-20 LPA
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <button onclick="applyForJob('amazon')" class="px-6 py-2 gradient-bg text-white rounded-lg font-medium hover:shadow-lg transition">
+                                                Apply Now
+                                            </button>
+                                            <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                                                View Gap Analysis
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 72% Match -->
+                        <div class="match-card bg-white border border-gray-200 rounded-2xl p-6 opacity-75">
+                            <div class="flex items-start gap-6">
+                                <div class="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center text-4xl">
+                                    <i class="fas fa-building text-gray-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="text-xl font-bold text-gray-800">Junior Developer</h3>
+                                            <p class="text-gray-600">TechCorp Solutions • Pune, India • Full-time</p>
+                                        </div>
+                                        <div class="text-center bg-gray-100 p-3 rounded-xl">
+                                            <div class="text-4xl font-bold text-gray-600">72%</div>
+                                            <div class="text-xs text-gray-500">Career Fit</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-2 mt-3 mb-3">
+                                        <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">React</span>
+                                        <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">Node.js</span>
+                                        <span class="px-3 py-1 bg-red-100 rounded-full text-sm text-red-700">3+ Skills Missing</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="text-sm text-gray-600">
+                                            <i class="fas fa-money-bill-wave text-green-600 mr-1"></i>
+                                            ₹8-12 LPA
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <button class="px-6 py-2 bg-gray-300 text-gray-600 rounded-lg font-medium cursor-not-allowed">
+                                                Boost Profile First
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tests Section -->
+            <div id="studentTests" class="student-section hidden space-y-6">
+                <div class="glass-panel p-6 rounded-2xl">
+                    <h2 class="text-2xl font-bold mb-6">Skill Assessments</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border-2 border-purple-200">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 text-2xl">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg">Coding Assessment</h3>
+                                    <p class="text-sm text-gray-600">Data Structures & Algorithms</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between text-sm">
+                                    <span>Difficulty: Medium-Hard</span>
+                                    <span>Duration: 60 mins</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span>Questions: 3 coding problems</span>
+                                    <span class="text-green-600 font-bold">Score: 85/100</span>
+                                </div>
+                            </div>
+                            <button onclick="startCodingTest()" class="w-full py-3 rounded-lg border-2 border-purple-600 text-purple-600 font-bold hover:bg-purple-50 transition">
+                                Retake Test
+                            </button>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl shadow-sm border-2 border-blue-200">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-2xl">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg">Aptitude Test</h3>
+                                    <p class="text-sm text-gray-600">Quantitative, Logical, Verbal</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between text-sm">
+                                    <span>Difficulty: Standard</span>
+                                    <span>Duration: 45 mins</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span>Questions: 50 MCQs</span>
+                                    <span class="text-yellow-600 font-bold">Not Taken</span>
+                                </div>
+                            </div>
+                            <button onclick="startAptitudeTest()" class="w-full py-3 rounded-lg gradient-bg text-white font-bold hover:shadow-lg transition">
+                                Start Test
+                            </button>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl shadow-sm border-2 border-green-200">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-green-600 text-2xl">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg">Communication Test</h3>
+                                    <p class="text-sm text-gray-600">Speaking & Writing Assessment</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between text-sm">
+                                    <span>AI-Proctored</span>
+                                    <span>Duration: 30 mins</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span>Sections: 4</span>
+                                    <span class="text-green-600 font-bold">Score: 78/100</span>
+                                </div>
+                            </div>
+                            <button class="w-full py-3 rounded-lg border-2 border-green-600 text-green-600 font-bold hover:bg-green-50 transition">
+                                View Report
+                            </button>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl shadow-sm border-2 border-gray-200 opacity-60">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-14 h-14 bg-gray-100 rounded-xl flex items-center justify-center text-gray-600 text-2xl">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg">Technical Domain Test</h3>
+                                    <p class="text-sm text-gray-600">Subject Specialization</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between text-sm">
+                                    <span>Locked</span>
+                                    <span>Complete Profile First</span>
+                                </div>
+                            </div>
+                            <button disabled class="w-full py-3 rounded-lg bg-gray-300 text-gray-500 font-bold cursor-not-allowed">
+                                Locked
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Company Dashboard -->
+    <div id="companyDashboard" class="hidden min-h-screen bg-gray-50">
+        <!-- Company Sidebar -->
+        <div class="fixed left-0 top-0 h-full w-64 bg-white shadow-xl z-40">
+            <div class="p-6 border-b">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 gradient-bg-2 rounded-xl flex items-center justify-center text-white">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">HireBridge</span>
+                </div>
+            </div>
+            <nav class="p-4 space-y-2">
+                <button onclick="showCompanySection('dashboard')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-pink-50 text-left transition nav-company active" data-section="dashboard">
+                    <i class="fas fa-chart-line text-pink-600"></i>
+                    <span class="font-medium">Dashboard</span>
+                </button>
+                <button onclick="showCompanySection('postJob')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-pink-50 text-left transition nav-company" data-section="postJob">
+                    <i class="fas fa-plus-circle text-blue-600"></i>
+                    <span class="font-medium">Post New Job</span>
+                </button>
+                <button onclick="showCompanySection('candidates')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-pink-50 text-left transition nav-company" data-section="candidates">
+                    <i class="fas fa-users text-green-600"></i>
+                    <span class="font-medium">AI Matched Candidates</span>
+                </button>
+                <button onclick="showCompanySection('analysis')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-pink-50 text-left transition nav-company" data-section="analysis">
+                    <i class="fas fa-brain text-purple-600"></i>
+                    <span class="font-medium">Requirements Analysis</span>
+                </button>
+                <button onclick="showCompanySection('jobs')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-pink-50 text-left transition nav-company" data-section="jobs">
+                    <i class="fas fa-list text-orange-600"></i>
+                    <span class="font-medium">My Job Posts</span>
+                </button>
+            </nav>
+            <div class="absolute bottom-0 w-full p-4 border-t">
+                <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-red-50 text-red-600 transition">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="font-medium">Logout</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Company Main Content -->
+        <div class="ml-64 p-8">
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800">TechCorp Solutions</h1>
+                    <p class="text-gray-600 mt-1">Hiring Dashboard & AI Matchmaking</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="showCompanySection('postJob')" class="px-6 py-3 gradient-bg-2 text-white rounded-xl font-bold hover:shadow-lg transition">
+                        <i class="fas fa-plus mr-2"></i>Post New Job
+                    </button>
+                    <div class="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-gray-600 font-bold">
+                        T
+                    </div>
+                </div>
+            </div>
+
+            <!-- Company Dashboard Section -->
+            <div id="companyDashboardSection" class="company-section space-y-6">
+                <!-- Stats -->
+                                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="glass-panel p-6 rounded-2xl border-l-4 border-green-500">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-600 text-sm">100% Matches</p>
+                                <h3 class="text-3xl font-bold text-gray-800 mt-1">12</h3>
+                                <p class="text-green-600 text-sm mt-1">Auto-shortlisted</p>
+                            </div>
+                            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600">
+                                <i class="fas fa-check-double text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border-l-4 border-purple-500">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-600 text-sm">70%+ Matches</p>
+                                <h3 class="text-3xl font-bold text-gray-800 mt-1">48</h3>
+                                <p class="text-purple-600 text-sm mt-1">Viewable profiles</p>
+                            </div>
+                            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600">
+                                <i class="fas fa-users text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border-l-4 border-blue-500">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-600 text-sm">Active Jobs</p>
+                                <h3 class="text-3xl font-bold text-gray-800 mt-1">5</h3>
+                                <p class="text-blue-600 text-sm mt-1">Currently hiring</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600">
+                                <i class="fas fa-briefcase text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border-l-4 border-orange-500">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-600 text-sm">Avg. Match Score</p>
+                                <h3 class="text-3xl font-bold text-gray-800 mt-1">82%</h3>
+                                <p class="text-orange-600 text-sm mt-1">Industry avg: 65%</p>
+                            </div>
+                            <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center text-orange-600">
+                                <i class="fas fa-chart-pie text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent 100% Matches -->
+                <div class="glass-panel p-6 rounded-2xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h3 class="text-xl font-bold">Auto-Shortlisted Candidates (100% Match)</h3>
+                            <p class="text-gray-600 text-sm">These candidates perfectly match your requirements and have been automatically submitted</p>
+                        </div>
+                        <span class="px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-bold">12 New</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-gradient-to-r from-green-50 to-white border border-green-200 rounded-xl p-4 flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white text-2xl font-bold">
+                                AS
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h4 class="font-bold text-lg">Aditya Sharma</h4>
+                                        <p class="text-gray-600 text-sm">B.Tech Computer Science • IIT Bombay • CGPA: 9.2</p>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="px-3 py-1 bg-green-500 text-white rounded-full text-sm font-bold">100% Match</div>
+                                        <div class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">Auto-Applied</div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 mt-2 flex-wrap">
+                                    <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">Python</span>
+                                    <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">Machine Learning</span>
+                                    <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">AWS</span>
+                                    <span class="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs">System Design</span>
+                                    <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">+5 more</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <button onclick="viewCandidate('aditya')" class="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition text-sm">
+                                    View Profile
+                                </button>
+                                <button class="px-4 py-2 gradient-bg text-white rounded-lg hover:shadow-lg transition text-sm">
+                                    Schedule Interview
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-green-50 to-white border border-green-200 rounded-xl p-4 flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white text-2xl font-bold">
+                                RP
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h4 class="font-bold text-lg">Riya Patel</h4>
+                                        <p class="text-gray-600 text-sm">B.E. Information Technology • BITS Pilani • CGPA: 8.8</p>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="px-3 py-1 bg-green-500 text-white rounded-full text-sm font-bold">100% Match</div>
+                                        <div class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">Auto-Applied</div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 mt-2 flex-wrap">
+                                    <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">Java</span>
+                                    <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">Spring Boot</span>
+                                    <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">Microservices</span>
+                                    <span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-xs">SQL</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <button onclick="viewCandidate('riya')" class="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition text-sm">
+                                    View Profile
+                                </button>
+                                <button class="px-4 py-2 gradient-bg text-white rounded-lg hover:shadow-lg transition text-sm">
+                                    Schedule Interview
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 70%+ Matches -->
+                <div class="glass-panel p-6 rounded-2xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h3 class="text-xl font-bold">High Potential Matches (70-99%)</h3>
+                            <p class="text-gray-600 text-sm">Candidates meeting most requirements with minor gaps</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <select class="px-4 py-2 rounded-lg border border-gray-300 text-sm">
+                                <option>All Roles</option>
+                                <option>Software Engineer</option>
+                                <option>Data Analyst</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg transition cursor-pointer" onclick="viewCandidate('candidate3')">
+                            <div class="flex items-start gap-3">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-teal-500 flex items-center justify-center text-white font-bold">
+                                    VK
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="font-bold">Vikram Kumar</h4>
+                                            <p class="text-xs text-gray-500">B.Tech • NIT Trichy • 8.5 CGPA</p>
+                                        </div>
+                                        <span class="text-2xl font-bold text-purple-600">94%</span>
+                                    </div>
+                                    <div class="mt-2 flex flex-wrap gap-1">
+                                        <span class="px-2 py-0.5 bg-gray-100 rounded text-xs">C++</span>
+                                        <span class="px-2 py-0.5 bg-gray-100 rounded text-xs">DSA</span>
+                                        <span class="px-2 py-0.5 bg-red-100 text-red-700 rounded text-xs">Missing: React</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg transition cursor-pointer" onclick="viewCandidate('candidate4')">
+                            <div class="flex items-start gap-3">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center text-white font-bold">
+                                    SM
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="font-bold">Sneha Mishra</h4>
+                                            <p class="text-xs text-gray-500">B.E. • VJTI Mumbai • 8.2 CGPA</p>
+                                        </div>
+                                        <span class="text-2xl font-bold text-purple-600">89%</span>
+                                    </div>
+                                    <div class="mt-2 flex flex-wrap gap-1">
+                                        <span class="px-2 py-0.5 bg-gray-100 rounded text-xs">Python</span>
+                                        <span class="px-2 py-0.5 bg-gray-100 rounded text-xs">Django</span>
+                                        <span class="px-2 py-0.5 bg-yellow-100 text-yellow-700 rounded text-xs">Gap: Cloud</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg transition cursor-pointer" onclick="viewCandidate('candidate5')">
+                            <div class="flex items-start gap-3">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center text-white font-bold">
+                                    AR
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="font-bold">Arjun Reddy</h4>
+                                            <p class="text-xs text-gray-500">B.Tech • IIIT Hyderabad • 9.0 CGPA</p>
+                                        </div>
+                                        <span class="text-2xl font-bold text-purple-600">87%</span>
+                                    </div>
+                                    <div class="mt-2 flex flex-wrap gap-1">
+                                        <span class="px-2 py-0.5 bg-gray-100 rounded text-xs">Go</span>
+                                        <span class="px-2 py-0.5 bg-gray-100 rounded text-xs">Kubernetes</span>
+                                        <span class="px-2 py-0.5 bg-yellow-100 text-yellow-700 rounded text-xs">Gap: Communication</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-gray-200 rounded-xl p-4 hover:shadow-lg transition cursor-pointer" onclick="viewCandidate('candidate6')">
+                            <div class="flex items-start gap-3">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold">
+                                    NG
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="font-bold">Neha Gupta</h4>
+                                            <p class="text-xs text-gray-500">B.Sc CS • Delhi University • 8.7 CGPA</p>
+                                        </div>
+                                        <span class="text-2xl font-bold text-purple-600">85%</span>
+                                    </div>
+                                    <div class="mt-2 flex flex-wrap gap-1">
+                                        <span class="px-2 py-0.5 bg-gray-100 rounded text-xs">JavaScript</span>
+                                        <span class="px-2 py-0.5 bg-gray-100 rounded text-xs">Node.js</span>
+                                        <span class="px-2 py-0.5 bg-red-100 text-red-700 rounded text-xs">Missing: AWS</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <button class="px-6 py-2 border-2 border-purple-600 text-purple-600 rounded-full font-semibold hover:bg-purple-50 transition">
+                            View All 48 Matches
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post Job Section -->
+            <div id="companyPostJob" class="company-section hidden space-y-6">
+                <div class="glass-panel p-8 rounded-2xl max-w-4xl">
+                    <h2 class="text-2xl font-bold mb-2">Post New Job Requirement</h2>
+                    <p class="text-gray-600 mb-6">AI will automatically match candidates based on these requirements</p>
+                    
+                    <form id="jobPostForm" onsubmit="postNewJob(event)" class="space-y-6">
+                        <!-- Basic Info -->
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Job Title *</label>
+                                <input type="text" name="jobTitle" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none" placeholder="e.g., Software Engineer - Freshers" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Department *</label>
+                                <select name="department" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none" required>
+                                    <option value="">Select Department</option>
+                                    <option value="engineering">Engineering</option>
+                                    <option value="data">Data Science</option>
+                                    <option value="product">Product</option>
+                                    <option value="design">Design</option>
+                                    <option value="qa">Quality Assurance</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Location *</label>
+                                <select name="location" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none" required>
+                                    <option value="">Select Location</option>
+                                    <option value="bangalore">Bangalore</option>
+                                    <option value="hyderabad">Hyderabad</option>
+                                    <option value="pune">Pune</option>
+                                    <option value="chennai">Chennai</option>
+                                    <option value="remote">Remote</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Education Requirements -->
+                        <div class="border-t pt-6">
+                            <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                                <i class="fas fa-graduation-cap text-blue-600"></i>
+                                Education Requirements
+                            </h3>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Minimum Degree *</label>
+                                    <select name="minDegree" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 outline-none" required>
+                                        <option value="btech">B.Tech/B.E.</option>
+                                        <option value="msc">M.Sc</option>
+                                        <option value="mtech">M.Tech</option>
+                                        <option value="mca">MCA</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Eligible Branches *</label>
+                                    <input type="text" name="branches" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 outline-none" placeholder="CSE, IT, ECE, etc." required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Minimum CGPA *</label>
+                                    <input type="number" step="0.1" name="minCgpa" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 outline-none" placeholder="7.0" required>
+                                </div>
+                                <div class="md:col-span-3">
+                                    <label class="flex items-center gap-2">
+                                        <input type="checkbox" name="noBacklogs" class="w-4 h-4 text-purple-600 rounded" checked>
+                                        <span class="text-sm text-gray-700">No active backlogs required</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skills Requirements -->
+                        <div class="border-t pt-6">
+                            <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                                <i class="fas fa-code text-green-600"></i>
+                                Skills & Assessment
+                            </h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Required Technical Skills *</label>
+                                    <input type="text" name="requiredSkills" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 outline-none" placeholder="e.g., Python, Java, React, SQL (comma separated)" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Optional/Preferred Skills</label>
+                                    <input type="text" name="optionalSkills" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 outline-none" placeholder="e.g., AWS, Docker, Kubernetes (comma separated)">
+                                </div>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Aptitude Test Required?</label>
+                                        <select name="aptitudeTest" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 outline-none">
+                                            <option value="yes">Yes - Mandatory</option>
+                                            <option value="no">No</option>
+                                            <option value="preferred">Preferred</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Coding Assessment Required?</label>
+                                        <select name="codingTest" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 outline-none">
+                                            <option value="yes">Yes - Mandatory</option>
+                                            <option value="no">No</option>
+                                            <option value="preferred">Preferred</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Experience & Projects -->
+                        <div class="border-t pt-6">
+                            <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                                <i class="fas fa-project-diagram text-purple-600"></i>
+                                Experience Requirements
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Minimum Projects *</label>
+                                    <select name="minProjects" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 outline-none" required>
+                                        <option value="1">At least 1</option>
+                                        <option value="2">2 or more</option>
+                                        <option value="3">3 or more</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Project Complexity</label>
+                                    <select name="projectComplexity" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 outline-none">
+                                        <option value="basic">Basic academic projects acceptable</option>
+                                        <option value="intermediate">Intermediate real-world applications</option>
+                                        <option value="advanced">Advanced/Production level projects</option>
+                                    </select>
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Other Requirements</label>
+                                    <div class="grid md:grid-cols-3 gap-4 mt-2">
+                                        <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer hover:bg-gray-50">
+                                            <input type="checkbox" name="communication" class="w-4 h-4 text-purple-600 rounded" checked>
+                                            <span class="text-sm">Good Communication</span>
+                                        </label>
+                                        <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer hover:bg-gray-50">
+                                            <input type="checkbox" name="teamwork" class="w-4 h-4 text-purple-600 rounded" checked>
+                                            <span class="text-sm">Teamwork Skills</span>
+                                        </label>
+                                        <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer hover:bg-gray-50">
+                                            <input type="checkbox" name="relocation" class="w-4 h-4 text-purple-600 rounded">
+                                            <span class="text-sm">Willing to Relocate</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Salary & Logistics -->
+                        <div class="border-t pt-6">
+                            <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                                <i class="fas fa-money-bill-wave text-green-600"></i>
+                                Compensation & Logistics
+                            </h3>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">CTC Range (LPA) *</label>
+                                    <input type="text" name="ctc" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 outline-none" placeholder="e.g., 8-12" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Joining Date *</label>
+                                    <input type="date" name="joiningDate" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 outline-none" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Application Deadline *</label>
+                                    <input type="date" name="deadline" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 outline-none" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 pt-4">
+                            <button type="submit" class="flex-1 py-4 rounded-xl gradient-bg-2 text-white font-bold text-lg hover:shadow-lg transition">
+                                <i class="fas fa-magic mr-2"></i>Post Job & Run AI Analysis
+                            </button>
+                            <button type="button" onclick="previewJobPost()" class="px-8 py-4 rounded-xl border-2 border-gray-300 text-gray-700 font-bold hover:bg-gray-50 transition">
+                                Preview
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- AI Analysis Section -->
+            <div id="companyAnalysis" class="company-section hidden space-y-6">
+                <div class="glass-panel p-6 rounded-2xl">
+                    <h2 class="text-2xl font-bold mb-6">AI Requirements Analysis</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-white p-6 rounded-xl shadow-sm">
+                            <h3 class="font-bold mb-4">Current Market Availability</h3>
+                            <canvas id="marketAvailabilityChart" width="400" height="300"></canvas>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm">
+                            <h3 class="font-bold mb-4">Skill Demand vs Supply</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium">Python Developers</span>
+                                        <span class="text-sm text-green-600">High Supply</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-500 h-2 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium">Cloud (AWS/Azure)</span>
+                                        <span class="text-sm text-red-600">Low Supply</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-red-500 h-2 rounded-full" style="width: 35%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium">System Design</span>
+                                        <span class="text-sm text-yellow-600">Medium Supply</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-yellow-500 h-2 rounded-full" style="width: 55%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium">React/Frontend</span>
+                                        <span class="text-sm text-green-600">High Supply</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-500 h-2 rounded-full" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-purple-50 to-blue-50 rounded-xl p-6 border border-purple-100">
+                        <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                            <i class="fas fa-lightbulb text-yellow-500"></i>
+                            AI Recommendations
+                        </h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white p-4 rounded-xl shadow-sm">
+                                <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600 mb-3">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <h4 class="font-bold mb-2">Optimize Requirements</h4>
+                                <p class="text-sm text-gray-600">Consider making AWS optional instead of mandatory to increase candidate pool by 40%</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl shadow-sm">
+                                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mb-3">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <h4 class="font-bold mb-2">Expected Time to Hire</h4>
+                                <p class="text-sm text-gray-600">Based on current market data, expect 15-20 days to find 100% matches for these requirements</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl shadow-sm">
+                                <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 mb-3">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h4 class="font-bold mb-2">Candidate Pool</h4>
+                                <p class="text-sm text-gray-600">Approximately 450 candidates in database match 70%+ of your requirements</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Candidates List Section -->
+            <div id="companyCandidates" class="company-section hidden space-y-6">
+                <div class="glass-panel p-6 rounded-2xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold">All Matched Candidates</h2>
+                            <p class="text-gray-600">Filter and manage candidates by match percentage</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" placeholder="Search candidates..." class="px-4 py-2 rounded-lg border border-gray-300 focus:border-purple-500 outline-none">
+                            <select class="px-4 py-2 rounded-lg border border-gray-300">
+                                <option>Sort by: Match %</option>
+                                <option>Sort by: CGPA</option>
+                                <option>Sort by: Skills</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div class="flex gap-2 mb-6 overflow-x-auto pb-2">
+                        <button class="px-4 py-2 bg-green-500 text-white rounded-full text-sm font-medium whitespace-nowrap">100% Match (12)</button>
+                        <button class="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium whitespace-nowrap">90-99% (18)</button>
+                        <button class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium whitespace-nowrap">80-89% (15)</button>
+                        <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm font-medium whitespace-nowrap">70-79% (8)</button>
+                        <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm font-medium whitespace-nowrap">&lt;70% (47)</button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-600">Candidate</th>
+                                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-600">Education</th>
+                                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-600">Match Score</th>
+                                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-600">Key Skills</th>
+                                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-600">Status</th>
+                                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-600">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-full bg-purple-500 flex items-center justify-center text-white font-bold">AS</div>
+                                            <div>
+                                                <div class="font-bold">Aditya Sharma</div>
+                                                <div class="text-xs text-gray-500">IIT Bombay</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 text-sm">B.Tech CSE • 9.2 CGPA</td>
+                                    <td class="px-4 py-4"><span class="px-3 py-1 bg-green-500 text-white rounded-full text-sm font-bold">100%</span></td>
+                                    <td class="px-4 py-4 text-sm">Python, ML, AWS</td>
+                                    <td class="px-4 py-4"><span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">Auto-Applied</span></td>
+                                    <td class="px-4 py-4">
+                                        <button class="text-purple-600 hover:underline text-sm">View Profile</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold">RP</div>
+                                            <div>
+                                                <div class="font-bold">Riya Patel</div>
+                                                <div class="text-xs text-gray-500">BITS Pilani</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 text-sm">B.E. IT • 8.8 CGPA</td>
+                                    <td class="px-4 py-4"><span class="px-3 py-1 bg-green-500 text-white rounded-full text-sm font-bold">100%</span></td>
+                                    <td class="px-4 py-4 text-sm">Java, Spring, SQL</td>
+                                    <td class="px-4 py-4"><span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">Auto-Applied</span></td>
+                                    <td class="px-4 py-4">
+                                        <button class="text-purple-600 hover:underline text-sm">View Profile</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center text-white font-bold">VK</div>
+                                            <div>
+                                                <div class="font-bold">Vikram Kumar</div>
+                                                <div class="text-xs text-gray-500">NIT Trichy</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 text-sm">B.Tech CSE • 8.5 CGPA</td>
+                                    <td class="px-4 py-4"><span class="px-3 py-1 bg-purple-500 text-white rounded-full text-sm font-bold">94%</span></td>
+                                    <td class="px-4 py-4 text-sm">C++, DSA (Missing: React)</td>
+                                    <td class="px-4 py-4"><span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-xs">Pending Review</span></td>
+                                    <td class="px-4 py-4">
+                                        <button class="text-purple-600 hover:underline text-sm mr-2">View</button>
+                                        <button class="text-green-600 hover:underline text-sm">Shortlist</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Jobs Section -->
+            <div id="companyJobs" class="company-section hidden space-y-6">
+                <div class="glass-panel p-6 rounded-2xl">
+                    <h2 class="text-2xl font-bold mb-6">Active Job Postings</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white border border-gray-200 rounded-xl p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold">Software Engineer - Freshers 2026</h3>
+                                    <p class="text-gray-600">Bangalore • Full-time • Posted 3 days ago</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">Active</span>
+                                    <button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-v"></i></button>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-4 gap-4 mb-4">
+                                <div class="text-center p-3 bg-gray-50 rounded-lg">
+                                    <div class="text-2xl font-bold text-purple-600">12</div>
+                                    <div class="text-xs text-gray-500">100% Matches</div>
+                                </div>
+                                <div class="text-center p-3 bg-gray-50 rounded-lg">
+                                    <div class="text-2xl font-bold text-blue-600">36</div>
+                                    <div class="text-xs text-gray-500">70%+ Matches</div>
+                                </div>
+                                <div class="text-center p-3 bg-gray-50 rounded-lg">
+                                    <div class="text-2xl font-bold text-green-600">8</div>
+                                    <div class="text-xs text-gray-500">Interview Scheduled</div>
+                                </div>
+                                <div class="text-center p-3 bg-gray-50 rounded-lg">
+                                    <div class="text-2xl font-bold text-orange-600">2</div>
+                                    <div class="text-xs text-gray-500">Offers Extended</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-2">
+                                <button class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">View Matches</button>
+                                <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">Edit Job</button>
+                                <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">Close Job</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-gray-200 rounded-xl p-6 opacity-75">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold">Data Analyst Intern</h3>
+                                    <p class="text-gray-600">Hyderabad • Internship • Posted 2 weeks ago</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Closed</span>
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-500">This position has been filled. 3 candidates hired.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <div id="chatbot" class="fixed bottom-6 right-6 z-50">
+        <div id="chatWindow" class="hidden bg-white rounded-2xl shadow-2xl w-96 mb-4 overflow-hidden border border-gray-200">
+            <div class="gradient-bg p-4 text-white flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold">CareerBot AI</div>
+                        <div class="text-xs opacity-80">Online</div>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-white hover:text-gray-200">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="chatMessages" class="h-80 overflow-y-auto p-4 space-y-3 bg-gray-50">
+                <div class="chat-message flex gap-2">
+                    <div class="w-8 h-8 gradient-bg rounded-full flex items-center justify-center text-white text-xs flex-shrink-0">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm max-w-[80%] text-sm">
+                        Hello! I'm your AI career assistant. How can I help you today? 😊
+                    </div>
+                </div>
+            </div>
+            <div class="p-3 bg-white border-t">
+                <div class="flex gap-2">
+                    <input type="text" id="chatInput" placeholder="Type your message..." class="flex-1 px-4 py-2 rounded-full border border-gray-300 focus:border-purple-500 outline-none text-sm" onkeypress="handleChatKeypress(event)">
+                    <button onclick="sendChatMessage()" class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center text-white hover:shadow-lg transition">
+                        <i class="fas fa-paper-plane text-sm"></i>
+                    </button>
+                </div>
+                <div class="flex gap-2 mt-2 overflow-x-auto pb-1">
+                    <button onclick="quickChat('How do I improve my match score?')" class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs whitespace-nowrap hover:bg-purple-200 transition">Improve match score?</button>
+                    <button onclick="quickChat('What jobs match my profile?')" class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs whitespace-nowrap hover:bg-blue-200 transition">My job matches?</button>
+                    <button onclick="quickChat('Help with resume')" class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs whitespace-nowrap hover:bg-green-200 transition">Resume help</button>
+                </div>
+            </div>
+        </div>
+        <button onclick="toggleChat()" class="w-14 h-14 gradient-bg rounded-full shadow-2xl flex items-center justify-center text-white text-2xl hover:scale-110 transition relative">
+            <i class="fas fa-comment-dots"></i>
+            <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full text-xs flex items-center justify-center animate-pulse">1</span>
+        </button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-20 right-6 bg-white border-l-4 border-purple-600 shadow-2xl rounded-lg p-4 transform translate-x-full transition-transform duration-300 z-50 max-w-sm">
+        <div class="flex items-start gap-3">
+            <div class="text-purple-600 text-xl">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <div>
+                <h4 id="toastTitle" class="font-bold text-gray-800">Notification</h4>
+                <p id="toastMessage" class="text-sm text-gray-600 mt-1">Message here</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Candidate Detail Modal -->
+    <div id="candidateModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b flex justify-between items-center">
+                <h2 class="text-2xl font-bold">Candidate Profile</h2>
+                <button onclick="closeCandidateModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6" id="candidateModalContent">
+                <!-- Content loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global State
+        let currentUser = null;
+        let userType = null;
+        
+        // Navigation Functions
+        function showLogin(type) {
+            userType = type;
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('loginTitle').textContent = type === 'student' ? 'Student Login' : 'Company Login';
+            document.getElementById('loginIcon').innerHTML = type === 'student' ? '<i class="fas fa-user-graduate"></i>' : '<i class="fas fa-building"></i>';
+            document.getElementById('loginIcon').className = `w-16 h-16 ${type === 'student' ? 'gradient-bg' : 'gradient-bg-2'} rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4`;
+        }
+        
+        function closeLogin() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+        
+        function showRegister() {
+            showToast('Registration', 'Registration form would open here. For demo, please use login.');
+        }
+        
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            closeLogin();
+            
+            if (userType === 'student') {
+                document.getElementById('landingPage').classList.add('hidden');
+                document.getElementById('studentDashboard').classList.remove('hidden');
+                document.getElementById('studentName').textContent = email.split('@')[0];
+                currentUser = { email, type: 'student' };
+                initCharts();
+            } else {
+                document.getElementById('landingPage').classList.add('hidden');
+                document.getElementById('companyDashboard').classList.remove('hidden');
+                currentUser = { email, type: 'company' };
+                initCompanyCharts();
+            }
+            showToast('Success', `Welcome back! Logged in as ${email}`);
+        }
+        
+        function logout() {
+            document.getElementById('studentDashboard').classList.add('hidden');
+            document.getElementById('companyDashboard').classList.add('hidden');
+            document.getElementById('landingPage').classList.remove('hidden');
+            currentUser = null;
+            userType = null;
+        }
+        
+        // Student Section Navigation
+        function showStudentSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.student-section').forEach(el => el.classList.add('hidden'));
+            // Show selected
+            document.getElementById('student' + section.charAt(0).toUpperCase() + section.slice(1)).classList.remove('hidden');
+            
+            // Update nav active state
+            document.querySelectorAll('.nav-student').forEach(el => {
+                el.classList.remove('bg-purple-100', 'text-purple-700');
+                if (el.dataset.section === section) {
+                    el.classList.add('bg-purple-100', 'text-purple-700');
+                }
+            });
+            
+            if (section === 'skills') initSkillChart();
+            if (section === 'market') initMarketChart();
+        }
+        
+        // Company Section Navigation
+        function showCompanySection(section) {
+            document.querySelectorAll('.company-section').forEach(el => el.classList.add('hidden'));
+            
+            const sectionMap = {
+                'dashboard': 'companyDashboardSection',
+                'postJob': 'companyPostJob',
+                'candidates': 'companyCandidates',
+                'analysis': 'companyAnalysis',
+                'jobs': 'companyJobs'
+            };
+            
+            document.getElementById(sectionMap[section]).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-company').forEach(el => {
+                el.classList.remove('bg-pink-100', 'text-pink-700');
+                if (el.dataset.section === section) {
+                    el.classList.add('bg-pink-100', 'text-pink-700');
+                }
+            });
+            
+            if (section === 'analysis') initAnalysisChart();
+        }
+        
+        // Form Handlers
+        function saveStudentProfile(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            // Simulate AI analysis
+            showToast('AI Analysis Running', 'Analyzing your profile against industry requirements...');
+            
+            setTimeout(() => {
+                showToast('Analysis Complete', 'Your Career Fit Score is 75%. Check Skill Gap Analysis!');
+                showStudentSection('skills');
+            }, 2000);
+        }
+        
+        function postNewJob(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            showToast('Job Posted', 'Your requirement has been posted. Running AI matchmaking...');
+            
+            setTimeout(() => {
+                showToast('Matchmaking Complete', '12 candidates found with 100% match! Check your dashboard.');
+                showCompanySection('dashboard');
+            }, 2000);
+        }
+        
+        function applyForJob(company) {
+            showToast('Application Submitted', `Your profile has been sent to ${company}. Good luck!`);
+        }
+        
+        function viewCandidate(id) {
+            const modal = document.getElementById('candidateModal');
+            const content = document.getElementById('candidateModalContent');
+            
+            // Sample candidate data
+            const candidates = {
+                'aditya': {
+                    name: 'Aditya Sharma',
+                    education: 'B.Tech Computer Science, IIT Bombay',
+                    cgpa: '9.2/10',
+                    skills: ['Python', 'Machine Learning', 'AWS', 'TensorFlow', 'System Design', 'SQL'],
+                    match: 100,
+                    projects: 'AI-powered recommendation system, Distributed file storage system',
+                    certifications: 'AWS Solutions Architect, Google Cloud Professional'
+                },
+                'riya': {
+                    name: 'Riya Patel',
+                    education: 'B.E. Information Technology, BITS Pilani',
+                    cgpa: '8.8/10',
+                    skills: ['Java', 'Spring Boot', 'Microservices', 'SQL', 'Docker'],
+                    match: 100,
+                    projects: 'E-commerce backend system, Banking transaction processor',
+                    certifications: 'Oracle Certified Java Programmer'
+                }
+            };
+            
+            const c = candidates[id] || candidates['aditya'];
+            
+            content.innerHTML = `
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="w-20 h-20 rounded-full gradient-bg flex items-center justify-center text-white text-3xl font-bold">
+                        ${c.name.split(' ').map(n => n[0]).join('')}
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold">${c.name}</h3>
+                        <p class="text-gray-600">${c.education}</p>
+                        <p class="text-gray-600">CGPA: ${c.cgpa}</p>
+                        <div class="mt-2 inline-block px-4 py-1 bg-green-500 text-white rounded-full font-bold">
+                            ${c.match}% Match
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-bold mb-2">Technical Skills</h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${c.skills.map(s => `<span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">${s}</span>`).join('')}
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold mb-2">Projects</h4>
+                        <p class="text-gray-600 text-sm">${c.projects}</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold mb-2">Certifications</h4>
+                        <p class="text-gray-600 text-sm">${c.certifications}</p>
+                    </div>
+                    
+                    <div class="flex gap-3 pt-4">
+                        <button class="flex-1 py-3 gradient-bg text-white rounded-xl font-bold hover:shadow-lg transition">
+                            Schedule Interview
+                        </button>
+                        <button class="flex-1 py-3 border-2 border-purple-600 text-purple-600 rounded-xl font-bold hover:bg-purple-50 transition">
+                            Download Resume
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+        
+        function closeCandidateModal() {
+            document.getElementById('candidateModal').classList.add('hidden');
+        }
+        
+        // Test Functions
+        function runAptitudeTest() {
+            showToast('Test Started', 'Redirecting to aptitude assessment...');
+        }
+        
+        function startCodingTest() {
+            showToast('Coding Test', 'Launching coding environment...');
+        }
+        
+        function startAptitudeTest() {
+            showToast('Aptitude Test', 'Starting 45-minute assessment...');
+        }
+        
+        function showLearningPath(skill) {
+            showToast('Learning Path', `Personalized ${skill} learning path generated! Check your dashboard.`);
+        }
+        
+        function previewJobPost() {
+            showToast('Preview Mode', 'Job post preview would open here');
+        }
+        
+        // Chatbot Functions
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.classList.toggle('hidden');
+        }
+        
+        function handleChatKeypress(e) {
+            if (e.key === 'Enter') sendChatMessage();
+        }
+        
+        function quickChat(message) {
+            document.getElementById('chatInput').value = message;
+            sendChatMessage();
+        }
+        
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const messagesDiv = document.getElementById('chatMessages');
+            
+            // User message
+            messagesDiv.innerHTML += `
+                <div class="chat-message flex gap-2 justify-end">
+                    <div class="bg-purple-600 text-white p-3 rounded-2xl rounded-tr-none shadow-sm max-w-[80%] text-sm">
+                        ${message}
+                    </div>
+                    <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-white text-xs flex-shrink-0">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            `;
+            
+            input.value = '';
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            
+            // Bot response simulation
+            setTimeout(() => {
+                let response = "I'm here to help! Could you provide more details about your question?";
+                
+                if (message.includes('match score')) {
+                    response = "To improve your match score: 1) Add missing skills like Cloud Computing, 2) Complete certifications, 3) Take skill assessments. Your current score is 75% and can reach 90%+ with these steps!";
+                } else if (message.includes('job')) {
+                    response = "Based on your profile, you have 12 job matches! 2 are 100% matches (auto-applied), and 10 are 70%+ matches. Check the 'My Matches' section.";
+                } else if (message.includes('resume')) {
+                    response = "For resume optimization: 1) Highlight quantifiable achievements, 2) Use keywords from job descriptions, 3) Keep it to 1 page for freshers. Would you like me to review specific sections?";
+                }
+                
+                messagesDiv.innerHTML += `
+                    <div class="chat-message flex gap-2">
+                        <div class="w-8 h-8 gradient-bg rounded-full flex items-center justify-center text-white text-xs flex-shrink-0">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm max-w-[80%] text-sm">
+                            ${response}
+                        </div>
+                    </div>
+                `;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 1000);
+        }
+        
+        // Toast Notification
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('translate-x-full');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+            }, 3000);
+        }
+        
+        // Chart Initializations
+        function initCharts() {
+            // Career Score Circle Animation
+            setTimeout(() => {
+                const circle = document.getElementById('careerScoreCircle');
+                if (circle) {
+                    circle.style.strokeDashoffset = '62.8';
+                }
+            }, 500);
+        }
+        
+        function initSkillChart() {
+            const ctx = document.getElementById('skillRadarChart');
+            if (!ctx || ctx.chart) return;
+            
+            ctx.chart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Python', 'DSA', 'System Design', 'Cloud', 'Communication', 'Problem Solving'],
+                    datasets: [{
+                        label: 'Your Skills',
+                        data: [90, 85, 45, 20, 80, 88],
+                        backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                        borderColor: 'rgba(102, 126, 234, 1)',
+                        pointBackgroundColor: 'rgba(102, 126, 234, 1)',
+                    }, {
+                        label: 'Industry Requirement',
+                        data: [75, 80, 70, 70, 75, 85],
+                        backgroundColor: 'rgba(245, 87, 108, 0.2)',
+                        borderColor: 'rgba(245, 87, 108, 1)',
+                        pointBackgroundColor: 'rgba(245, 87, 108, 1)',
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+        
+        function initMarketChart() {
+            const ctx = document.getElementById('marketChart');
+            if (!ctx || ctx.chart) return;
+            
+            ctx.chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Python', 'React', 'AWS', 'Data Science', 'DevOps', 'AI/ML'],
+                    datasets: [{
+                        label: 'Demand %',
+                        data: [95, 88, 92, 85, 78, 96],
+                        backgroundColor: [
+                            'rgba(102, 126, 234, 0.8)',
+                            'rgba(118, 75, 162, 0.8)',
+                            'rgba(245, 87, 108, 0.8)',
+                            'rgba(79, 172, 254, 0.8)',
+                            'rgba(0, 242, 254, 0.8)',
+                            'rgba(255, 99, 132, 0.8)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+        
+        function initCompanyCharts() {
+            // Market availability chart
+            const ctx = document.getElementById('marketAvailabilityChart');
+            if (ctx && !ctx.chart) {
+                ctx.chart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Available Now', 'Passive', 'Not Available'],
+                        datasets: [{
+                            data: [45, 30, 25],
+                            backgroundColor: ['#10b981', '#f59e0b', '#ef4444']
+                        }]
+                    }
+                });
+            }
+        }
+        
+        function initAnalysisChart() {
+            initCompanyCharts();
+        }
+        
+        // Close modals on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('candidateModal');
+            if (event.target === modal) {
+                closeCandidateModal();
+            }
+        }
+    </script>
+</body>
+</html>
